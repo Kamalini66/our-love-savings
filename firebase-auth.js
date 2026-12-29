@@ -3,11 +3,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebas
 
 import {
     getAuth,
-    createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     sendPasswordResetEmail,
-    updateProfile,
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 import {
     getFirestore,
@@ -31,59 +30,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
-
-// SWITCH LOGIN AND SIGNUP
-window.showAuthPanel = function(panel) {
-    document.getElementById("loginPanel").hidden = panel !== "login";
-    document.getElementById("signupPanel").hidden = panel !== "signup";
-
-    document.getElementById("loginMessage").textContent = "";
-    document.getElementById("signupMessage").textContent = "";
-};
-
-
-// CREATE ACCOUNT
-window.handleSignup = async function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-    const message = document.getElementById("signupMessage");
-
-    if (password !== confirmPassword) {
-        message.textContent = "Your passwords do not match. Please try again. ❤️";
-        return;
-    }
-
-    message.textContent = "Creating your account... 💗";
-
-    try {
-        const result = await createUserWithEmailAndPassword(auth, email, password);
-
-        await updateProfile(result.user, {
-            displayName: name
-        });
-
-        message.textContent = "Account created successfully! Welcome to our savings world. 💕";
-
-    } catch (error) {
-        console.error(error);
-
-        const messages = {
-            "auth/email-already-in-use": "This email already has an account. Please log in.",
-            "auth/invalid-email": "Please enter a valid email address.",
-            "auth/weak-password": "Please choose a stronger password.",
-            "auth/network-request-failed": "Please check your internet connection."
-        };
-
-        message.textContent =
-            messages[error.code] || "Couldn't create your account. Please try again.";
-    }
-};
-
+// ONLY THESE TWO EMAILS CAN USE THE WEBSITE
+const approvedEmails = [
+    "kamalinivgps@gmail.com",
+    "dineshkarthik6961@gmail.com"
+];
 
 // LOGIN
 window.handleLogin = async function(event) {
@@ -104,7 +55,7 @@ window.handleLogin = async function(event) {
 
         const messages = {
             "auth/invalid-credential": "Incorrect email or password. Please try again.",
-            "auth/user-not-found": "No account found. Please create an account.",
+            "auth/user-not-found": "No account found. Please check your email.",
             "auth/wrong-password": "Incorrect password. Please try again.",
             "auth/invalid-email": "Please enter a valid email address.",
             "auth/network-request-failed": "Please check your internet connection."
@@ -138,12 +89,24 @@ window.handleForgotPassword = async function() {
     }
 };
 
+// SHOW WEBSITE ONLY AFTER APPROVED LOGIN
+onAuthStateChanged(auth, async (user) => {
 
-// SHOW WEBSITE AFTER FIREBASE CONFIRMS LOGIN
-onAuthStateChanged(auth, (user) => {
     const authScreen = document.getElementById("authScreen");
 
     if (user) {
+
+        const userEmail = (user.email || "").toLowerCase();
+
+        if (!approvedEmails.includes(userEmail)) {
+
+            document.getElementById("loginMessage").textContent =
+                "This account is not approved to use our savings website. ❤️";
+
+            await signOut(auth);
+            return;
+        }
+
         document.body.classList.add("app-open");
         authScreen.style.display = "none";
 
@@ -153,14 +116,14 @@ onAuthStateChanged(auth, (user) => {
 
         document.getElementById("homePage").classList.add("active");
 
-        // Load this account's locally stored savings
-        if (typeof window.loadUserSavings === "function") {
-            window.loadUserSavings(user.uid);
-        }
-
         window.currentFirebaseUser = user;
 
+        if (typeof window.loadUserSavings === "function") {
+            await window.loadUserSavings(user.uid);
+        }
+
     } else {
+
         document.body.classList.remove("app-open");
         authScreen.style.display = "flex";
 
