@@ -1086,14 +1086,3 @@ function handleForgotPassword() {
 }
 
 
-// Temporary website preview
-function previewApp() {
-
-    document.body.classList.add("app-open");
-
-    document.getElementById("authScreen").style.display = "none";
-
-    document.getElementById("homePage").classList.add("active");
-
-    
-}
