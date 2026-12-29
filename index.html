@@ -11,10 +11,10 @@
 <body>
 
 
-<!-- LOGIN AND SIGNUP SECTION -->
+```html
+<!-- LOGIN SECTION -->
 <section id="authScreen" class="auth-screen">
 
-    <!-- LOGIN PANEL -->
     <div id="loginPanel" class="auth-card">
 
         <div class="auth-heart">❤️</div>
@@ -53,87 +53,13 @@
             Forgot Password?
         </button>
 
-        <p class="auth-switch">
-            Don't have an account?
-            <button onclick="showAuthPanel('signup')">
-                Create Account
-            </button>
-        </p>
-
         <p id="loginMessage" class="auth-message"></p>
-
-        <button class="auth-preview" onclick="previewApp()">
-            Preview Website (Temporary)
-        </button>
-
-    </div>
-
-    <!-- SIGNUP PANEL -->
-    <div id="signupPanel" class="auth-card" hidden>
-
-        <div class="auth-heart">💗</div>
-
-        <h1>Create Your Account</h1>
-
-        <p class="auth-subtitle">
-            Let's begin our little savings journey together! 🧸
-        </p>
-
-        <form id="signupForm" onsubmit="handleSignup(event)">
-
-            <label for="signupName">Your Name</label>
-            <input
-                type="text"
-                id="signupName"
-                placeholder="Enter your name"
-                required
-            >
-
-            <label for="signupEmail">Email Address</label>
-            <input
-                type="email"
-                id="signupEmail"
-                placeholder="Enter your email"
-                required
-            >
-
-            <label for="signupPassword">Password</label>
-            <input
-                type="password"
-                id="signupPassword"
-                placeholder="Create a password"
-                minlength="6"
-                required
-            >
-
-            <label for="confirmPassword">Confirm Password</label>
-            <input
-                type="password"
-                id="confirmPassword"
-                placeholder="Re-enter your password"
-                minlength="6"
-                required
-            >
-
-            <button type="submit" class="auth-button">
-                Create My Account 💕
-            </button>
-
-        </form>
-
-        <p class="auth-switch">
-            Already have an account?
-            <button onclick="showAuthPanel('login')">
-                Login
-            </button>
-        </p>
-
-        <p id="signupMessage" class="auth-message"></p>
 
     </div>
 
 </section>
-<!-- END LOGIN AND SIGNUP SECTION -->
+<!-- END LOGIN SECTION -->
+```
 
 
     <!-- HOME -->
