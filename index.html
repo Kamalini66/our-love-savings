@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <title>Our Little Savings World ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- LOGIN AND SIGNUP SECTION -->
+<section id="authScreen" class="auth-screen">
+
+    <!-- LOGIN PANEL -->
+    <div id="loginPanel" class="auth-card">
+
+        <div class="auth-heart">❤️</div>
+
+        <h1>Welcome to Our Little Savings World</h1>
+
+        <p class="auth-subtitle">
+            A little saving today, a beautiful future tomorrow. 💕
+        </p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="auth-button">
+                Login ❤️
+            </button>
+
+        </form>
+
+        <button class="auth-text-button" onclick="handleForgotPassword()">
+            Forgot Password?
+        </button>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <button onclick="showAuthPanel('signup')">
+                Create Account
+            </button>
+        </p>
+
+        <p id="loginMessage" class="auth-message"></p>
+
+        <button class="auth-preview" onclick="previewApp()">
+            Preview Website (Temporary)
+        </button>
+
+    </div>
+
+    <!-- SIGNUP PANEL -->
+    <div id="signupPanel" class="auth-card" hidden>
+
+        <div class="auth-heart">💗</div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="auth-subtitle">
+            Let's begin our little savings journey together! 🧸
+        </p>
+
+        <form id="signupForm" onsubmit="handleSignup(event)">
+
+            <label for="signupName">Your Name</label>
+            <input
+                type="text"
+                id="signupName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="signupEmail">Email Address</label>
+            <input
+                type="email"
+                id="signupEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="signupPassword">Password</label>
+            <input
+                type="password"
+                id="signupPassword"
+                placeholder="Create a password"
+                minlength="6"
+                required
+            >
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Re-enter your password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit" class="auth-button">
+                Create My Account 💕
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <button onclick="showAuthPanel('login')">
+                Login
+            </button>
+        </p>
+
+        <p id="signupMessage" class="auth-message"></p>
+
+    </div>
+
+</section>
+<!-- END LOGIN AND SIGNUP SECTION -->
+
+
+    <!-- HOME -->
+    <main id="homePage" class="page">
+
+        <header class="top-header">
+            <div>
+                <p class="small-heading">OUR LITTLE SAVINGS WORLD ❤️</p>
+                <h1>Hey, My Love! 🥰</h1>
+                <p>Every rupee brings us closer to our dreams ✨</p>
+            </div>
+            <div class="profile-icon">❤️</div>
+        </header>
+
+        <section class="glass-card total-card">
+            <p>💰 Your Total Savings</p>
+            <h2 id="totalSavings">₹0</h2>
+            <span>Our little steps, our big future! 🧸💗</span>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="glass-card stat-card">
+                <span>🌹</span>
+                <h3 id="completedDays">0 / 365</h3>
+                <p>Days Saved</p>
+            </div>
+
+            <div class="glass-card stat-card">
+                <span>🔥</span>
+                <h3 id="currentStreak">0 days</h3>
+                <p>Current Streak</p>
+            </div>
+
+            <div class="glass-card stat-card">
+                <span>🏆</span>
+                <h3 id="longestStreak">0 days</h3>
+                <p>Best Streak</p>
+            </div>
+
+            <div class="glass-card stat-card">
+                <span>🎯</span>
+                <h3 id="progressText">0%</h3>
+                <p>Challenge Progress</p>
+            </div>
+
+        </section>
+
+        <section class="glass-card motivation-card">
+            <h2>💌 A Little Reminder</h2>
+            <p id="motivationText">
+                Every small step matters. Keep going, my love! ❤️
+            </p>
+        </section>
+
+        <!-- LOVE LETTER SURPRISE -->
+        <section class="love-note-card">
+            <div class="love-note-icon">💌</div>
+
+            <h2>Open When You Miss Me ❤️</h2>
+
+            <p>A little surprise for you, my love 🥹</p>
+
+            <button onclick="openLoveNote()">
+                Open My Heart 💗
+            </button>
+        </section>
+
+        <footer class="home-footer">
+            Made with ❤️ for our beautiful future.
+        </footer>
+
+    </main>
+
+
+    <!-- SAVINGS -->
+    <main id="savingsPage" class="page">
+
+        <header class="page-header">
+            <p class="small-heading">OUR SAVINGS CHALLENGE 🌹</p>
+            <h1>My Savings 💰</h1>
+            <p>Choose any day and record your savings!</p>
+        </header>
+
+        <section class="glass-card savings-info">
+            <h2>365 Days Challenge ❤️</h2>
+            <p>Let's grow together 🥹💕, save together 🐻💗 and make our dreams come true 🦋❤️</p>
+            <p>Together is my favourite place! 🐻💗</p>
+            <p>You, me and forever! 🥰❤️</p>
+        </section>
+
+        <div class="calendar-heading">
+            <h2>Choose Your Day 🌹</h2>
+            <p>Tap a day to save or undo it.</p>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+    </main>
+
+
+    <!-- ACHIEVEMENTS -->
+    <main id="achievementsPage" class="page">
+
+        <header class="page-header">
+            <p class="small-heading">EVERY STEP DESERVES A CELEBRATION ❤️</p>
+            <h1>My Achievements 🏆</h1>
+            <p>Look how far we've come, my love! ✨</p>
+        </header>
+
+        <section class="glass-card achievement-summary">
+            <div class="big-emoji">👑</div>
+            <h2>Our Savings Journey</h2>
+            <p id="achievementMessage">
+                Your first achievement is waiting!
+            </p>
+        </section>
+
+        <h2 class="achievement-heading">My Milestones 🎖️</h2>
+
+        <section id="achievementList" class="achievement-list"></section>
+
+    </main>
+
+
+    <!-- LOVE LETTER ANIMATION POPUP -->
+    <div id="loveNotePopup" class="love-note-popup">
+
+        <div class="love-scene">
+
+            <div id="loveEnvelope" class="love-envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter">💌</div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart">❤️</div>
+            </div>
+
+            <p id="envelopeText">
+                A little letter for you, my love 💕
+            </p>
+
+            <div id="loveLetter" class="love-letter">
+
+                <div class="letter-icon">💗</div>
+
+                <h2>To My Favourite Person ❤️</h2>
+
+                <p>
+                    Hey my boyy! 🥹
+
+                    Even when I'm not beside you,
+                    remember that you are always in my heart.
+
+                    Every little saving we make is a step
+                    towards our beautiful future.
+
+                    I don't just want to save money with you.
+                    I want to create a lifetime of memories
+                    with you.
+
+                    You are my todayyy, my tomorrow
+                    and my forever. 💍
+
+                    I LOVE YOUUU SOOOO MUCHHHH! ❤️
+                </p>
+
+                <h3>Forever Us! 🧸💕</h3>
+
+                <button onclick="closeLoveNote()">
+                    Byee Byee!! 🤗
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-button active"
+            onclick="showPage('homePage', this)">
+            <span>🏠</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-button"
+            onclick="showPage('savingsPage', this)">
+            <span>💰</span>
+            <small>Savings</small>
+        </button>
+
+        <button class="nav-button"
+            onclick="showPage('achievementsPage', this)">
+            <span>🏆</span>
+            <small>Achievements</small>
+        </button>
+
+    </nav>
+
+    <script src="script.js"></script>
+    <script type="module" src="firebase-auth.js"></script>
+
+</body>
+</html>
